@@ -28,7 +28,7 @@ scripts:
 ```
 
 ```
-{{/% layouts/partials/carousel/GetHomeSlides.html }}
+{{/* layouts/partials/carousel/GetHomeSlides.html 
 {{ $slides := slice }}
 {{ with site.Home.Params.slides }}
   {{ $slides = . }}
@@ -45,12 +45,12 @@ imgix:
 ```
 
 ```html
-{{/% layouts/partials/my-config-funcs/imgix_disable.html }}
+{{/* layouts/partials/my-config-funcs/imgix_disable.html */}}
 {{ return site.IsServer }}
 ```
 
 ```html
-{{/% layouts/partials/my-config-funcs/imgix_domain.html }}
+{{/* layouts/partials/my-config-funcs/imgix_domain.html */}}
 {{ $domain := "staging.imgix.net" }}
 {{ if partial "tnd-env/Is" "production" }}
   {{ $domain = "live.imgix.net" }}
@@ -69,9 +69,9 @@ key: path_to_partial()
 - `carousel/GetHomeSlides()` will be replaced by the value returned by `layouts/partials/carousel/GetHomeSlides.html`
 - `logic/ParsePosts.dev()` will be replaced by the value returned by `layouts/partials/logic/ParsePosts.dev`
 
-Extension is required only if not `HTML` as Hugo partial API always falls back on `.html` when extension is omitted.
+### A few things of note:
 
-Currently `.` other than extension delimiters are not accepted in configuration functions file names: `my-config-funcs/imgix.disable()` will fail the build.
-
-If no partial matching the path is found, HUGE will break the build with a message pointing to the not found partial.
+1. Extension is required only if not `HTML` as Hugo partial API always falls back on `.html` when extension is omitted.
+2. Currently `.` other than extension delimiters are not accepted in configuration functions filenames: `my-config-funcs/imgix.disable()` will fail the build.
+3. If no partial matching the path is found, HUGE will break the build with a message pointing to the not found partial.
 
