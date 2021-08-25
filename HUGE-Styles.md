@@ -26,7 +26,7 @@ styles:
 <head>
 <!-- main -->
 {{ partial "huge/styles/tags "main" }}
-{{ if .HasShortcode "carousel" }}
+{{ if .IsHome }}
   <!-- animations, carousel -->
   {{ partial "huge/styles/tags (slice "css/animations.css" "carousel") }}
 {{ end }}
