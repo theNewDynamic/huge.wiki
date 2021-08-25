@@ -1,10 +1,10 @@
 
 ## TL;DR:
 
-### HUGE CONFIG!
+### HUGE Config!
 ```yaml
-# _huge/config/styles.toml
-styles:
+# _huge/config/scripts.yaml
+scripts:
 
 - name: main
   path: js/index.js
@@ -51,14 +51,14 @@ document.getElementById("#carousel").html = carousel.init(params.title, params.s
 </head>
 ```
 
-## Declaring the project's styles!
-Users need to declare their styles in the `styles` key of `_huge/config/styles.{yaml|json|toml}`
+## Declaring the project's scripts!
+Users need to declare their scripts in the `scripts` key of `_huge/config/scripts.{yaml|json|toml}`
 
-Each style declaration takes a number of parameters, only one being mandatory: the `path`. Here is the list of available keys:
+Each script declaration takes a number of parameters, only one being mandatory: the `path`. Here is the list of available keys:
 
 - **path**\*: The path relative to the assets directory of the given file.
 - **name**: A user defined string which serves as an alias when calling the script tags from the templates.
-- **internal**: A boolean, if set to true the script will be considered 'internal' and printed inside a `<script></script>` tag rather than requested through a `<script src />` tag. Defaults to `false`
+- **internal**: A boolean, if set to true the script will be considered 'internal' and its content printed inside the `<script></script>` tag rather than requested as ecternal through the tags's `src` attribute. Defaults to `false`
 - **fingerprint**: A string pointing to the environment (as defined in `huge/env/Get`) in which to perform the fingerprinting operation. Also available options are `always` or `never`. Defaults to `production`.
 - **minify**: Same as the above for the minifying operation.
 - **integrity**: A boolean. If set to `true` and `integrity` is enabled it will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
@@ -71,10 +71,10 @@ Each style declaration takes a number of parameters, only one being mandatory: t
 
 ## Printing the script tags!
 
-The "huge/script/tags" partial is used to print the tags of some of the declared styles in the templates.
+The "huge/scripts/tags" partial is used to print the tags of some of the declared scripts in the templates.
 
-It takes as parameter either a lone string, or a slice of strings. The strings must match the `name` or the `path` of a declared script. For each referenced style, the partial will print the appropriate tag(s) depending on the settings discussed above.
+It takes as parameter either a lone string, or a slice of strings. The strings must match the `name` or the `path` of a declared script. For each referenced script, the partial will print the appropriate tag(s) depending on the settings discussed above.
 
 ```html
-{{ partial "huge/style/tags" (slice "main" "carousel") }}
+{{ partial "huge/scripts/tags" (slice "main" "carousel") }}
 ```
