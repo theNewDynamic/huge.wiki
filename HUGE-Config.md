@@ -75,3 +75,13 @@ key: path_to_partial()
 2. Currently `.` other than extension delimiters are not accepted in configuration functions filenames: `my-config-funcs/imgix.disable()` will fail the build.
 3. If no partial matching the path is found, HUGE will break the build with a message pointing to the not found partial.
 
+For a partial located at `/layouts/partials/logic/GetThings.html`
+| filepath | ok/no | reference | ok/no
+| ---- | ---- | ---- | ---- |
+`/layouts/partials/logic/GetThings.html` |  ✅  | `logic/GetThings()` | ✅ 
+`/layouts/partials/logic/GetThings.html` | ✅  | `logic/GetThings.html()` | ✅ 
+`/layouts/partials/logic/GetThings.html` | ✅  | `layouts/logic/GetThings()` | 🚫
+`/layouts/partials/logic/GetThings.dev` | ✅  | `logic/GetThings()` | 🚫
+`/layouts/partials/logic/GetThings.dev` | ✅ | `logic/GetThings.dev()` | ✅ 
+`/layouts/partials/logic/imgix.media.html` | 🚫 | `logic/imgix.media()` | 🚫
+
