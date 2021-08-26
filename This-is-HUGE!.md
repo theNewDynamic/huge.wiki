@@ -1,5 +1,3 @@
-# This is Huge!
-
 HUGE is a Hugo framework which aims at taking some incredible features of Hugo and make them as declarative as the rest of this amazing SSG.
 By declarative, we mean. Configure, run, it works.
 
