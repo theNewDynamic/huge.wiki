@@ -52,7 +52,7 @@ imgix:
 ```html
 {{/* layouts/partials/my-config-funcs/imgix_domain.html */}}
 {{ $domain := "staging.imgix.net" }}
-{{ if partial "tnd-env/Is" "production" }}
+{{ if partial "huge/env/Is" "production" }}
   {{ $domain = "live.imgix.net" }}
 {{ end }}
 {{ return $domain }}
