@@ -1,4 +1,4 @@
-HUGE/Media allows image transformation using Hugo's own solution or imgix. While imgix brings a lot more transformations, the code in the templates will always remain the same.
+HUGE/Media allows media transformation using Hugo's own solution or imgix. While imgix brings a lot more transformations, the code in the templates will always remain the same.
 
 ## TL;DR
 
@@ -32,7 +32,7 @@ imgix:
     q: 95
 ```
 
-### Huge Template
+### Hugo Template
 
 ```go
 {{ SAME 👏 AS 👏 ABOVE 👏 }}
@@ -50,11 +50,10 @@ imgix:
 
 #### Parameters
 
-__A string__ representing the path of the image relative to your project's `assets` directory.
+__A string__ representing the path of the media relative to your project's `assets` directory.
 ```go
 {{ partial "huge/media/Get "/media/aldric-rivat-LfsDV6VObmw-unsplash.jpg" }}
 ```
-Note: If using imgix `defaults` parameter, those transformations be applied.
 
 __A map__ if the media requires transformations.
 The map must contain a `path` key to reference the media path relative to the asset directory.
@@ -73,8 +72,8 @@ __A map__:
 - `.Path`, a string.
 - `.Permalink`, a string representing the absolute permalink of the media.
 - `.RelPermalink`, a string representing the relative permalink of the media (will be the same as `.Permalink` if using imgix)
-- `.Width`, an integer representing the width of the transformed image. (not available if using imgix)
-- `.Height` an integer representing the height of the transformed image. (not available if using imgix)
+- `.Width`, an integer representing the width of the transformed media. (not available if using imgix)
+- `.Height` an integer representing the height of the transformed media. (not available if using imgix)
 
 ## Settings All
 
@@ -84,7 +83,7 @@ A slice.
 
 HUGE needs media files to be living in the `assets` directory to transform them with Hugo. Now, Hugo will not publish `assets` files unless they are referenced by the templates. (Invoked with `huge/media/Get` for example). Some users will need some `assets` sub directories' files to be published regardless. Editors might be using one of those directories for files unrelated to Hugo like PDFs or other...
 
-For this, user can add a list of publishable directories to the `publish` settings and Huge will make sure any files in there is published regardless of them being invoked by Hugo or HUGE.
+For this, user can add a list of publishable directories to the `publish` settings and HUGE will make sure any files in there is published regardless of them being invoked by Hugo or HUGE.
 
 ```yaml
 #_huge/config/media.yaml
@@ -104,7 +103,7 @@ A string. The domain (not the full URL) for your imgix source. Ex: `huge.imgix.n
 
 ### `imgix.mapping`
 
-Imgix amazing [Rendering API]'s many parameters can be hard to remember.
+Imgix amazing [Rendering API](https://docs.imgix.com/apis/rendering/)'s many parameters can be hard to remember.
 The mapping key allows to set more intuitive aliases for those.
 
 #### Example
