@@ -7,11 +7,11 @@ HUGE/Env relies on its `huge/env/Get` function detailed below to determine the e
 
 #### Quick `hugo.Environment` aside
 
-`hugo.Environment` returns the value of 
-the `--environment` (or `-e`) flag set through Hugo CLI or, 
-if not set, `HUGE_ENV` environment variable.
-If none of the above are set it returns `development` in server mode, 
-and `production` in build mode.
+- `hugo.Environment` returns the value of
+- the `--environment` (or `-e`) flag set through Hugo CLI or, 
+- if not set, `HUGE_ENV` environment variable.
+- If none of the above are set it returns `development` in server mode, 
+- and `production` in build mode.
 
 If the project relies on another logic to determine its environment, one can add its own partial at `layouts/partials/huge/env/Get`, it will overrides HUGE's.
 
