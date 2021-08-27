@@ -1,1 +1,1 @@
-HUGE is a big WIP right now! Stay tune for more info as we push it to Alpha!
+This is a HUGE WIP right now! Stay tune for more info as we push it to Alpha!
