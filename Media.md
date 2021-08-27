@@ -65,7 +65,7 @@ The map must contain a `path` key to reference the media path relative to the as
   "rotate" 45 
 )}}
 ```
-#### Data returned
+#### Returns
 
 __A map__:
 - `.Name`, a string.
