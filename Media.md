@@ -16,7 +16,7 @@ HUGE/Media allows image transformation using Hugo's own solution or imgix. While
 
 ### HTML
 ```html
-<img src="/media/aldric-rivat-LfsDV6VObmw-unsplash_hu644898563d07bbda07e5adbb8ec391a0_2570469_500x0_resize_q75_r45_box.jpg" alt="Rotated victorian houses">
+<img src="/media/aldric-rivat-LfsDV6VObmw-unsplash_hu64391a0_2570469_500x0_resize_q75_r45_box.jpg" alt="Rotated victorian houses">
 ```
 
 ## TL;DR with imgix:
