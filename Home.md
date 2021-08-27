@@ -14,7 +14,7 @@ In the mean time, you should start by reading the [Config](Config) doc and the s
 
 - [Config](Config)
 - [HUGE/Env](Env)
-- [HUGE/Scripts](Sripts)
+- [HUGE/Scripts](Scripts)
 - [HUGE/Styles](Styles)
 - [HUGE/Fonts](Fonts)
 - [HUGE/Media](Media)
