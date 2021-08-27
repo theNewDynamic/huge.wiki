@@ -1,3 +1,4 @@
+HUGE/Styles handles the project's styles.
 
 ## TL;DR:
 
@@ -45,7 +46,7 @@ styles:
 </head>
 ```
 
-## Declaring the project's styles!
+## Declaring the project's styles
 Users need to declare their styles in the `styles` key of `_huge/config/styles.{yaml|json|toml}`
 
 Each style declaration takes a number of parameters, only one being mandatory: the `path`. Here is the list of available keys:

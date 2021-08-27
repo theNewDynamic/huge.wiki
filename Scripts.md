@@ -1,7 +1,8 @@
+HUGE/Scripts handles the project's scripts.
 
 ## TL;DR:
 
-### HUGE Config!
+### HUGE Config
 ```yaml
 # _huge/config/scripts.yaml
 scripts:
@@ -51,7 +52,8 @@ document.getElementById("#carousel").html = carousel.init(params.title, params.s
 </head>
 ```
 
-## Declaring the project's scripts!
+## Declaring the project's scripts
+
 Users need to declare their scripts in the `scripts` key of `_huge/config/scripts.{yaml|json|toml}`
 
 Each script declaration takes a number of parameters, only one being mandatory: the `path`. Here is the list of available keys:
@@ -69,11 +71,19 @@ Each script declaration takes a number of parameters, only one being mandatory: 
   - shims. A map
   - target. A string
 
-## Printing the script tags!
+## Functions
+
+### `huge/scripts/tags`
 
 The "huge/scripts/tags" partial is used to print the tags of some of the declared scripts in the templates.
 
-It takes as parameter either a lone string, or a slice of strings. The strings must match the `name` or the `path` of a declared script. For each referenced script, the partial will print the appropriate tag(s) depending on the settings discussed above.
+#### Parameters
+
+__A string__ matching the `name` or the `path` of a declared script.
+
+__A slice of strings__ listing the declared script to be printed in the defined order.
+
+#### Example
 
 ```html
 {{ partial "huge/scripts/tags" (slice "main" "carousel") }}

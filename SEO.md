@@ -101,7 +101,26 @@ cascade:
 
 Utlimately to make __all__ pages `private`, add the aforementioned cascade field to the homepage content file.
 
-## Modify SEO Logic
+## Functions
+
+### `huge/seo/tags`
+
+The "huge/seo/tags" partial is used to print the tags for the page's SEO data.
+
+#### Parameters
+
+__A Page__
+
+#### Examples
+
+```html
+<head>
+<!-- SEO -->
+{{ partial "huge/seo/tags" . }}
+</head>
+```
+
+## Override HUGE SEO Logic
 
 As smart as this feature is, any given project will have its own logic to build SEO Data for its pages. In order to complement HUGE's default logic you should add to your project the following returning partial: `layouts/partials/huge/seo/data.html`
 
@@ -109,22 +128,20 @@ From the partial you can access the SEO Data model with `.SEO`.
 
 Here is the Data model before user modification:
 
-```
-canonical: String (ex: https://example.com/that-page)
-description: String
-image: A string. The absolute URL of the HUGE generated asset (1200 x 630 when applicable)
-image_original: The original value of the deduced image without HUGE's media transformations.
-image_relative: The relative URL of the HUGE generated asset.
-locale: A string matching the page's language code.
-private: A boolean.
-site_name: A string. The name of the site as referenced in SEO titles etc...
-title: String (ex: That Page | That Site)
-translations: Slice
-  - code: A string with the translation's language code.
-    permalink: The absolute URL of the translation
-twitter_card: summary_large_image
-type: website
-```
+- **canonical**: String (ex: https://example.com/that-page)
+- **description**: String
+- **image**: A string. The absolute URL of the HUGE generated asset (1200 x 630 when applicable)
+- **image_original**: The original value of the deduced image without HUGE's media transformations.
+- **image_relative**: The relative URL of the HUGE generated asset.
+- **locale**: A string matching the page's language code.
+- **private**: A boolean.
+- **site_name**: A string. The name of the site as referenced in SEO titles etc...
+- **title**: String (ex: That Page | That Site)
+- **translations**: Slice
+  - **code**: A string with the translation's language code.
+  - **permalink**: The absolute URL of the translation
+- **twitter_card**: summary_large_image
+- **type**: website
 
 ### Example
 
