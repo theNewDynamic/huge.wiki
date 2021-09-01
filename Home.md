@@ -1,12 +1,18 @@
-HUGE is a Hugo framework which aims at taking some incredible features of Hugo and make them as declarative as the rest of this amazing SSG. By declarative, we mean. Configure, run, it works.
+Styles and scripts building, media transformation, self-loaded fonts and SEO in the configuration. __Hugo__ is even more declarative with __[HUGE](https://github.com/theNewDynamic/huge/wiki)__.
 
-Even though Hugo handles a lot from configuration, most of its new main features (pipes, js.build, image transformation) do not. We want to align their ease of use with other aspect of Hugo so users don't have to educate themselves about their API and focus on what matters: HTML, Javascript, CSS.
+Even though Hugo handles a lot from configuration, most of its new main features (pipes, js.build, image transformation) do not. __HUGE__ aligns their ease of use with other feature of Hugo so users don't have to educate themselves about their API and focus on what matters: HTML, Javascript, CSS.
 
 Let's make Hugo even more declarative!
 
-## Getting Started
+## Getting Started with Starters
 
-Starters to come!
+### Basic
+
+NPM free, SCSS and vanilla JS : https://github.com/theNewDynamic/huge-starter
+
+### Tailwind + React
+
+Coming soon...
 
 ## But...
 
