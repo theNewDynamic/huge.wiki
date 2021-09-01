@@ -62,6 +62,18 @@ To give control over one page's SEO Data, HUGE look for an `seo` field in the pa
 - canonical: A URL.
 - image: A path relative to the image.
 
+### Example
+```markdown
+---
+# content/blog/victorian-houses.md
+title: Victorian Houses
+image: /media/aldric-rivat-LfsDV6VObmw-unsplash.jpg
+seo:
+  image: /media/victorian-social.jpg
+  description: Victorian House galore for everyone who loves them!
+---
+```
+
 ## Prevent indexing / Private Pages
 
 By default, HUGE will add the following meta tags to all your pages __only__ if the string returned by `huge/env/Get` matches `production`:

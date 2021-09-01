@@ -56,7 +56,7 @@ __A string__ representing the path of the media relative to your project's `asse
 ```
 
 __A map__ if the media requires transformations.
-The map must contain a `path` key to reference the media path relative to the asset directory.
+The map must contain a `path` key to reference the path of the media relative to your project's `assets` directory..
 
 ```go
 {{ partial "huge/media/Get (dict

@@ -3,7 +3,7 @@ Its public functions are available to any user.
 
 ## About Environment logic
 
-HUGE/Env relies on its `huge/env/Get` function detailed below to determine the environment. As is it is just a wrapper for `hugo.Environment`.
+HUGE/Env relies on its `huge/env/Get` function detailed below to determine the environment. As is, it's just a wrapper for `hugo.Environment`.
 
 #### Quick `hugo.Environment` aside
 
@@ -59,7 +59,7 @@ A string.
 
 #### Returns
 
-A boolean, true if the given string matches the current environment.
+A boolean, `true` if the given string matches the current environment, `false` if not.
 
 #### Example
 
@@ -77,7 +77,7 @@ A string.
 
 #### Returns
 
-A toolean, true if the given string does not match the current environment.
+A boolean, `true` if the given string does not match the current environment, `false` if it does.
 
 #### Example
 
@@ -95,7 +95,7 @@ Any
 
 #### Returns
 
-A boolean, true if the current environment matches `production`.
+A boolean, `true` if the current environment matches `production`, `false` if not.
 
 #### Example
 

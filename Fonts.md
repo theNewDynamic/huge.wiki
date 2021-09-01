@@ -95,7 +95,7 @@ For now only one
 
 A string pointing to either the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or `always` or `never`. Defaults to `always`.
 
-[See huge/env/When](Env#hugeenvwhen))
+[See huge/env/When](Env#hugeenvwhen)
 
 ## Functions
 
