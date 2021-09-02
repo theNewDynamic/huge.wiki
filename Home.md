@@ -12,7 +12,7 @@ NPM free, SCSS and vanilla JS : https://github.com/theNewDynamic/huge-starter
 
 ### Tailwind + React
 
-Coming soon...
+PostCSS, Tailwind and React: https://github.com/theNewDynamic/huge-starter-tailwind-react
 
 ## But...
 
