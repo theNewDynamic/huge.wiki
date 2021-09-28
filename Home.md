@@ -14,9 +14,13 @@ NPM free, SCSS and vanilla JS : https://github.com/theNewDynamic/huge-starter
 
 PostCSS, Tailwind and React: https://github.com/theNewDynamic/huge-starter-tailwind-react
 
-## But...
+### Use on an existing project
 
-In the mean time, you should start by reading the [Config](Config) doc and the subsequent feature presentation
+Vivis the [Setup](Setup) section or learn from the starters repos above.
+
+## In the mean time...
+
+You should start by reading the [Config](Config) doc and the subsequent feature presentation
 
 - [Setup](Setup)
 - [Config](Config)
