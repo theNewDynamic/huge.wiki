@@ -18,6 +18,7 @@ PostCSS, Tailwind and React: https://github.com/theNewDynamic/huge-starter-tailw
 
 In the mean time, you should start by reading the [Config](Config) doc and the subsequent feature presentation
 
+- [Setup](Setup)
 - [Config](Config)
 - [HUGE/Env](Env)
 - [HUGE/Scripts](Scripts)
