@@ -54,6 +54,14 @@ Photo Credits: [Aldric Rivat](https://unsplash.com/@aldric)
 
 For now HUGE has everything it needs from the pages' Front Matter and the project settings to deduce a page's SEO data. Settings might be introduced later to give more control to users.
 
+## Global settings
+
+### jsonld
+
+A boolean, default to false
+
+Set to true, it will load the JSON+LD script tag with the page's SEO Data.
+
 ## Front Matter
 
 To give control over one page's SEO Data, HUGE look for an `seo` field in the page's Front Matter.
