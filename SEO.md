@@ -136,7 +136,7 @@ __A Page__
 
 As smart as this feature is, any given project will have its own logic to build SEO Data for its pages. In order to complement HUGE's default logic you should add to your project the following returning partial: `layouts/partials/huge/seo/data.html`
 
-From the partial you can access the SEO Data model with `.SEO`.
+From the partial you can access the SEO Data model with `.SEO` and the original Page Object with `.Page`
 
 Here is the Data model before user modification:
 
@@ -167,7 +167,7 @@ In this example we need to focus our efforts on the site recipes and
 {{ $s := newScratch }}
 {{ $s.Set "data" dict }}
 
-{{ if eq .Type "recipe" }}
+{{ if eq .Page.Type "recipe" }}
   {{ $s.SetInMap "data" "type" "recipe }}
   {{ with .Page.Params.recipe_incentive }}
     {{ $s.SetInMap "data" "description" . }}
