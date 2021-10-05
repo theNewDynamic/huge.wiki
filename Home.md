@@ -16,7 +16,7 @@ PostCSS, Tailwind and React: https://github.com/theNewDynamic/huge-starter-tailw
 
 ### Use on an existing project
 
-Vivis the [Setup](Setup) section or learn from the starters repos above.
+Visit the [Setup](Setup) section or learn from the starters repos above.
 
 ## In the mean time...
 
