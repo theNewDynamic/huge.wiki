@@ -63,7 +63,7 @@ Each script declaration takes a number of parameters, only one being mandatory: 
 - **internal**: A boolean, if set to true the script will be considered 'internal' and its content printed inside the `<script></script>` tag rather than requested as external through the tags's `src` attribute. Defaults to `false`
 - **fingerprint**: A string pointing to either the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 - **minify**: Same as the above for the minifying operation.
-- **integrity**: A boolean. If set to `true` and `fingerprint` is enabled it will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
+- **integrity**: A boolean. If set to `true` and the script is not `internal` this will automatically enable `fingerprint` and will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
 - **[Hugo settings], passed on as is**: (https://gohugo.io/hugo-pipes/js#options):
   - inject. A slice.
   - externals. A slice.
@@ -79,12 +79,41 @@ The "huge/scripts/tags" partial is used to print the tags of some of the declare
 
 #### Parameters
 
-__A string__ matching the `name` or the `path` of a declared script.
+The partial parameters can be a lone entry pointing to a script or a `slice` of entries. For a `slice` HUGE will produce the tags for every script in the given order.
 
-__A slice of strings__ matching the `name` or the `path` of declared scripts. Order will be respected.
+Either as a lone entry or within a slice, each script must either be:
 
-#### Example
+__A string__ HUGE will find any declared script whose `name` matches the given string and produce its tag.
 
-```html
+__A map__ HUGE will use the settings passed through the given map to attempt at producing a tag for the style. If a declared style is found matching the value of the `name` key. It will read the declared style settings, overwrites them with the given map and produce the tag.
+
+#### Examples
+
+```
+{{ partial "huge/script/tags" "main" }}
+```
+
+Above HUGE will find a declared script whose name is `main` and produce its tag.
+
+```
 {{ partial "huge/scripts/tags" (slice "main" "carousel") }}
 ```
+
+Above HUGE will find a declared script whose name is `main` and produce its tag.
+It will then find a declared script whose name is `carousel` and produce its tag.
+
+```
+{{ partial "huge/styles/tags" (slice
+  "main"
+  (dict
+    "name" "carousel"
+    "params" (dict
+      "slides" (partial "carousel/GetSlides")
+    )
+  )
+)}}
+```
+
+Above HUGE will find a declared script whose name is `main` and produce its tag.
+It will then find a declared script whose name is `carousel` and use the resulting map as setting, incuding the critical `path`.
+It will merge on top of this base settings the one passed directly through the partial: `params`.
