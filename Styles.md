@@ -14,7 +14,7 @@ styles:
 
 - name: carousel
   path: css/carousel.css
-  inline: true
+  internal: true
   fingerprint: never
   minify: production
 
