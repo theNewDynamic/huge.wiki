@@ -26,10 +26,10 @@ scripts:
 ```html
 <head>
 <!-- main -->
-{{ partial "huge/huge/scripts "main" }}
+{{ partial "huge/scripts/tag "main" }}
 {{ if .IsHome }}
   <!-- carousel -->
-  {{ partial "huge/huge/scripts "carousel" }}
+  {{ partial "huge/scripts/tag "carousel" }}
 {{ end }}
 </head>
 ```
