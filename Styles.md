@@ -4,7 +4,7 @@ HUGE/Styles handles the project's styles.
 
 ### HUGE CONFIG!
 ```yaml
-# _huge/config/styles.toml
+# _huge/config/styles.yaml
 styles:
 
 - name: main
