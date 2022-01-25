@@ -107,16 +107,18 @@ A boolean, `true` if the current environment matches `production`, `false` if no
 
 ### `huge/env/When`
 
-This is handy when you need to do something always or never or only in one given environment.
+This is handy when you need to do something always or never or only in one or several given environment.
 
 #### Parameter
 A string which must be among a list of:
 - `always`
 - `never`
-- `{environment}`: A string representing one of the project's environments.
+- `{environment}`: A string representing one of the project's environments. It will be tested against the current environment.
+
+**OR** a slice of strings whose strings will be tested against the current environment.
 
 #### Returns
 
 A boolean:
-`true` if the given parameter is `always` or matches the current environment.
-`false` if the given parameter is `never` or do not match the current environment.
+`true` if the given parameter is `always` or matches or contains the current environment.
+`false` if the given parameter is `never` or do not match or do not contain the current environment.

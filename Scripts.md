@@ -61,7 +61,7 @@ Each script declaration takes a number of parameters, only one being mandatory: 
 - **path**\*: The path relative to the assets directory of the given file.
 - **name**: A user defined string which serves as an alias when calling the script tags from the templates.
 - **internal**: A boolean, if set to true the script will be considered 'internal' and its content printed inside the `<script></script>` tag rather than requested as external through the tags's `src` attribute. Defaults to `false`
-- **fingerprint**: A string pointing to either the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
+- **fingerprint**: A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 - **minify**: Same as the above for the minifying operation.
 - **integrity**: A boolean. If set to `true` and the script is not `internal` this will automatically enable `fingerprint` and will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
 - **[Hugo settings], passed on as is**: (https://gohugo.io/hugo-pipes/js#options):

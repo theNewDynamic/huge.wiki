@@ -55,7 +55,7 @@ Each style declaration, made through the configuration file or passed to the par
 - **path**\*: The path relative to the assets directory of the given file.
 - **name**: A user defined string which serves as an alias when calling the style tags from the templates.
 - **internal**: A boolean, if set to true the style will be considered 'internal' and printed inside a `<style>` tag rather than requested through a `<link>` tag. Defaults to `false`
-- **fingerprint**: A string pointing to either the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
+- **fingerprint**: A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 - **minify**: Same as the above for the minifying operation.
 - **integrity**: A boolean. If set to `true` and the style is not `internal` this will automatically enable `fingerprint` and will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
 - **use**: A list of transformations to perform on the style. Available transformations are: 

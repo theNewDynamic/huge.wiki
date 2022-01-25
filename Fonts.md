@@ -5,6 +5,7 @@ HUGE/Fonts handles the project's self hosted fonts by producing the appropriate 
 ### HUGE Config
 ```yaml
 # _huge/config/fonts.yaml
+prefetch: always
 fonts:
 - family: Open
   file: fonts/open-sans-v17-latin-300
@@ -93,7 +94,7 @@ For now only one
 
 ### `prefetch`
 
-A string pointing to either the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or `always` or `never`. Defaults to `always`.
+A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 
 [See huge/env/When](Env#hugeenvwhen)
 
