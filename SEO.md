@@ -52,15 +52,25 @@ Photo Credits: [Aldric Rivat](https://unsplash.com/@aldric)
 
 ## Settings
 
-For now HUGE has everything it needs from the pages' Front Matter and the project settings to deduce a page's SEO data. Settings might be introduced later to give more control to users.
+HUGE has everything it needs from the pages' Front Matter and the project settings to deduce a page's SEO data. Yet some settings are relevants:
 
-## Global settings
+### default_image
 
-### jsonld
+A string. This path will be used as the src for the image to use in the absence of page's `seo.image` or `image` key. Either relative to `assets` directory, or the static directory.
 
-A boolean, default to false
+### disable_jsonld
 
-Set to true, it will load the JSON+LD script tag with the page's SEO Data.
+A boolean. Defaults to `false`.
+
+HUGE/SEO add JSON+LD by default, this will disable it if needed.
+
+### disable_title_tag
+
+A boolean. HUGE/SEO handles the `<title>` tag for your pages. If set to true, this will not print the tag. Defaults to `false`.
+
+### enable_follow
+
+A boolean. If enabled, this will let HUGE handles follow/nofollow tags for your pages. See [Prevent Indexing/Private Pages](#prevent-indexing--private-pages). Defaults to `false`.
 
 ## Front Matter
 
@@ -84,7 +94,7 @@ seo:
 
 ## Prevent indexing / Private Pages
 
-By default, HUGE will add the following meta tags to all your pages __only__ if the string returned by `huge/env/Get` matches `production`:
+If the `enable_follow` setting is enabled, HUGE will add the following meta tags to all your pages __only__ if the string returned by `huge/env/Get` matches `production` ([See HUGE/Env](Env)):
 
 ```html
 <meta name="robots" content="index, follow">
