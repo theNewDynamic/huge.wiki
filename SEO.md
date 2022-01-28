@@ -186,7 +186,7 @@ In this example we need to focus our efforts on the site recipes and
 {{ $s.Set "data" dict }}
 
 {{ if eq .Page.Type "recipe" }}
-  {{ $s.SetInMap "data" "type" "recipe }}
+  {{ $s.SetInMap "data" "type" "recipe" }}
   {{ with .Page.Params.recipe_incentive }}
     {{ $s.SetInMap "data" "description" . }}
   {{ end }}
