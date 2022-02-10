@@ -66,6 +66,10 @@ url("/fonts/open-sans-v17-latin-regular.woff2") format("woff2");
 </head>
 ```
 
+## How it works?
+
+HUGE will look for each font declaration and create a `@fontface` declaration with the passed selectors with all the `src` property functions (url, format, and the dreaded local of which you can opt out) for every files matching the passed basename.
+
 ## Declaring the project's fonts
 
 Users need to declare their fonts in the `fonts` key of `_huge/config/fonts.{yaml|json|toml}`
@@ -74,23 +78,16 @@ Each fonts declaration takes a number of parameters, only two being mandatory: t
 
 - **file**\*: The base filename (no extension!) relative to the assets directory for that given font. 
 - **family**\*: The name of the font family to which this file belongs two.
-- **{descriptor}**: Any key matching any of those font descriptor (`font-` prefix can be ommited):
-  - font-family
-  - font-weight
-  - font-style
-  - font-display
-  - font-variant
-  - font-feature-settings
-  - font-variation-settings
-  - font-stretch
-
-### How it works?
-
-HUGE will look for each font declaration and create a `@fontface` declaration with the passed selectors with all the `src` property functions (url, format, and the dreaded local!) for every files matching the passed basename.
+- **local**: The string which should be used for the local src (ex. `src: local('My-Font'), url(...)`). Can be set to `false` to opt out of local function src mention altogether.
+- **{descriptor}**: Any key and its value will be passed as a [descriptor](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face#descriptors) (`font-` prefix can be ommited).
 
 ## Settings
 
-For now only one
+Those are the global fonts settings.
+
+### `fonts`
+
+The fonts declarations discussed above.
 
 ### `prefetch`
 
@@ -98,15 +95,15 @@ A string or a slice either containing or pointing to the environment (as defined
 
 [See huge/env/When](Env#hugeenvwhen)
 
+### `disable_local`
+
+If set to `true`, this will globally disable the inclusion in a local source in the `src` property.
+
 ## Functions
 
 ### `huge/fonts/tags`
 
-The "huge/scripts/tags" partial is used to print the tags of some of the declared scripts in the templates.
-
-#### Parameters
-
-Any
+The "huge/scripts/tags" partial is used to print the tags of some of the declared scripts in the templates. There is no required parameters.
 
 #### Example
 
