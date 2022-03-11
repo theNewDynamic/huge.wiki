@@ -97,7 +97,7 @@ A string or a slice either containing or pointing to the environment (as defined
 
 ### `disable_local`
 
-If set to `true`, this will globally disable the inclusion in a local source in the `src` property.
+If set to `true`, this will globally disable the inclusion of a local source in the `src` property.
 
 ## Functions
 

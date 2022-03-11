@@ -101,6 +101,14 @@ Every settings related to the project imgix implemention lives under an `imgix` 
 
 A string. The domain (not the full URL) for your imgix source. Ex: `huge.imgix.net`
 
+### `imgix.enable`
+
+A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `always`. [See huge/env/When](Env#hugeenvwhen)
+
+imgix will usually serve images deployed from your production site. Sometime your staging environment will introduce new images, not yet available in production and therefore not available on the imgix source either.
+
+This setting is useful to control which environment can rely on imgix.
+
 ### `imgix.mapping`
 
 Imgix amazing [Rendering API](https://docs.imgix.com/apis/rendering/)'s many parameters can be hard to remember.
