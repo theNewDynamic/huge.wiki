@@ -79,6 +79,7 @@ Each fonts declaration takes a number of parameters, only two being mandatory: t
 - **file**\*: The base filename (no extension!) relative to the assets directory for that given font. 
 - **family**\*: The name of the font family to which this file belongs two.
 - **local**: The string which should be used for the local src (ex. `src: local('My-Font'), url(...)`). Can be set to `false` to opt out of local function src mention altogether.
+- **preload**: A boolean. This allow to overwrite the global `preload` setting detailed below for the given declaration.
 - **{descriptor}**: Any key and its value will be passed as a [descriptor](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face#descriptors) (`font-` prefix can be ommited).
 
 ## Settings
@@ -89,7 +90,7 @@ Those are the global fonts settings.
 
 The fonts declarations discussed above.
 
-### `prefetch`
+### `preload`
 
 A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 
