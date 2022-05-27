@@ -13,7 +13,19 @@ HUGE/Env relies on its `huge/env/Get` function detailed below to determine the e
 - If none of the above are set it returns `development` in server mode, 
 - and `production` in build mode.
 
-If the project relies on another logic to determine its environment, one can add its own partial at `layouts/partials/huge/env/Get`, it will overrides HUGE's.
+In case of conflicts between `HUGO_ENV`/`HUGO_ENVIRONMENT` and the `--environment` flag, and contrary to Hugo, HUGE will always use the value of `HUGO_ENV`/`HUGO_ENVIRONMENT`.
+
+TL;DR
+
+command|`hugo.Environment`| `huge/env/Get`
+---|---|---
+huge server | development | development
+hugo -e production | production | production
+HUGO_ENV=production hugo | production | production
+HUGO_ENV=production hugo -e cloudflare | cloudflare | production
+
+
+If the project relies on another logic than HUGE's to determine its environment, one can add its own partial at `layouts/partials/huge/env/Get`, it will overrides HUGE's.
 
 #### Override example
 Let's say the project relies on `NODE_ENV` for determining environment.
