@@ -3,7 +3,7 @@ Its public functions are available to any user.
 
 ## About Environment logic
 
-HUGE/Env relies on its `huge/env/Get` function detailed below to determine the environment. As is, it's just a wrapper for `hugo.Environment`.
+HUGE/Env relies on its `huge/env/Get` function detailed below to determine the environment. As is, it's just a wrapper for `hugo.Environment`. `huge/env/GetVar` on the other hand is a helpful function to retrieve the value of an environment variable with a fall back on local environments.
 
 #### Quick `hugo.Environment` aside
 
@@ -40,6 +40,19 @@ Let's say the project relies on `NODE_ENV` for determining environment.
 ```
 
 Now `huge/env/Get` and other HUGE/Env functions will also rely on `NODE_ENV` to evaluate.
+
+## Environment Variables
+
+HUGE/Env also provides a helper function to retrieve environment variables which gracefully fallbacks on any key added to `_huge/config/env.yaml` if no "real" environment variable is found.
+
+It is useful for working locally with a `gitignor`ed file similar to [dotenv](https://github.com/motdotla/dotenv)'s `.env` logic:
+
+```yaml
+#_huge/config/env.yaml
+SECRET_API_KEY: 13derxxxxxxxxxx234
+API_UR: https//api.here.com/
+```
+
 
 ## Functions
 
@@ -134,3 +147,23 @@ A string which must be among a list of:
 A boolean:
 `true` if the given parameter is `always` or matches or contains the current environment.
 `false` if the given parameter is `never` or do not match or do not contain the current environment.
+
+### `huge/env/GetVar`
+
+Returns the value of the environment variable matching a given key. If none is found, falls back to the value of the given key as stored in `_huge/config/env.yaml`. 
+
+#### Parameters
+
+String
+
+#### Returns
+
+A string representing the key of an environment variable.
+
+#### Example
+
+```go
+{{ with partial "huge/env/GetVar" "API_KEY" }}
+  {{ $data = resources.GetRemote (printf "https://api.endpoint/%s/data/" . }}
+{{ end }}
+```
