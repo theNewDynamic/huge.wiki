@@ -67,6 +67,7 @@ Each script declaration takes a number of parameters, only one being mandatory: 
 - **fingerprint**: A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 - **minify**: Same as the above for the minifying operation.
 - **integrity**: A boolean. If set to `true` and the script is not `internal` this will automatically enable `fingerprint` and will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
+- **output_path**: A string in the form of a file path to customize the output path of the generated asset. Extension must match the expected. (Ex: `output_path: /main.js` for `path: /framewk/internal.jsx`). IMPORTANT: Minimum Hugo Version: 0.100.0
 - **[Hugo settings], passed on as is**: (https://gohugo.io/hugo-pipes/js#options):
   - inject. A slice.
   - externals. A slice.
@@ -120,3 +121,34 @@ It will then find a declared script whose name is `carousel` and produce its tag
 Above HUGE will find a declared script whose name is `main` and produce its tag.
 It will then find a declared script whose name is `carousel` and use the resulting map as setting, incuding the critical `path`.
 It will merge on top of this base settings the one passed directly through the partial: `params`.
+
+## Global Settings
+
+### env_keys
+
+The module takes a list of environment variable keys to be replaced by their found value.
+
+```yaml
+params:
+  tnd_scripts:
+    env_keys:
+      - API_KEY
+      - SERVICE_URL
+      ...
+```
+
+In order for your scripts to proper define variables when bundling, the module needs to know the list of environment variable keys which need to be fetched and properly replaced so that
+
+```js
+let public_api_key = process.env.API_KEY
+let endpoint = process.env.SERVICE_URL
+```
+
+be processed as
+
+```js
+let public_api_key = "the_value_of_API_KEY"
+let endpoint = "the_value_of_SERVICE_URL"
+```
+
+Note that by default, Huge will process `HUGO_ENV` and `NODE_ENV`.

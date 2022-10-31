@@ -58,6 +58,7 @@ Each style declaration, made through the configuration file or passed to the par
 - **fingerprint**: A string or a slice either containing or pointing to the environment (as defined in [`huge/env/Get`](Env#hugeenvget)) or the string `always` or `never`. Defaults to `production`. [See huge/env/When](Env#hugeenvwhen)
 - **minify**: Same as the above for the minifying operation.
 - **integrity**: A boolean. If set to `true` and the style is not `internal` this will automatically enable `fingerprint` and will add the `integrity` attribute with hash to the printed tag. Defaults to `false`.
+- **output_path**: A string in the form of a file path to customize the output path of the generated asset. Extension must match the expected. (Ex: `output_path: /main.css` for `path: /sass/internal.scss`). IMPORTANT: Minimum Hugo Version: 0.100.0
 - **use**: A list of transformations to perform on the style. Available transformations are: 
   - _postcss_: Run PostCSS on the style
   - _postprocess_: Delay the processing to the end of the build. For now it's mainly used for effectively purging CSS based on classes generated during the build.
