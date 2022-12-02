@@ -5,24 +5,25 @@ HUGE/Fonts handles the project's self hosted fonts by producing the appropriate 
 ### HUGE Config
 ```yaml
 # _huge/config/fonts.yaml
-preload:
-  - woff2
-  - ttf
-base:
+cascade:
+  preload:
+    - woff2
   display: swap
 fonts:
 - family: Open
-  file: fonts/open-sans-v17-latin-300
+  file: fonts/open-sans-v17-latin-regular
   weight: 300
   style: normal
 - family: Open
-  file: fonts/open-sans-v17-latin-700
-  weight: 700
-- family: ComicSans
+  file: fonts/open-sans-v17-latin-italic
   weight: 400
-  file: fonts/comic-sans-oh-no
+  style: italic
+- family: Roboto Flex
+  file: fonts/RobotoFlex-VariableFont
+  tech: variations
+  weight: 100 700
   preload:
-  - eot
+    - truetype
 ```
 
 ### Hugo template
@@ -35,43 +36,42 @@ fonts:
 
 ### HTML
 ```html
-<head>
-<!-- fonts -->
-<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-300.ttf" rel="preload">
-<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-300.woff2" rel="preload">
-<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-700.ttf" rel="preload">
-<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-700.woff2" rel="preload">
+<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-regular.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="anonymous" href="/fonts/open-sans-v17-latin-italic.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="anonymous" href="/fonts/RobotoFlex-VariableFont.ttf" rel="preload" type="font/ttf">
 <style >
 @font-face {
   font-display: swap;
-  font-family: Open;
+  font-family: "Open";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300;
   src: local("Open"),
-url("/fonts/open-sans-v17-latin-400.ttf") format("ttf"),
-url("/fonts/open-sans-v17-latin-400.woff2") format("woff2");
+  url("/fonts/open-sans-v17-latin-regular.woff2") format("woff2"),
+  url("/fonts/open-sans-v17-latin-regular.woff") format("woff"),
+  url("/fonts/open-sans-v17-latin-regular.ttf") format("truetype");
 }
 @font-face {
   font-display: swap;
-  font-family: Open;
-  font-weight: 700;
+  font-family: "Open";
+  font-style: italic;
+  font-weight: 400;
   src: local("Open"),
-url("/fonts/open-sans-v17-latin-300italic.ttf") format("ttf"),
-url("/fonts/open-sans-v17-latin-300italic.woff2") format("woff2");
+  url("/fonts/open-sans-v17-latin-italic.woff2") format("woff2"),
+  url("/fonts/open-sans-v17-latin-italic.woff") format("woff"),
+  url("/fonts/open-sans-v17-latin-italic.ttf") format("truetype");
 }
 @font-face {
-  font-family: ComicSans;
-  font-weight: 400;
-  src: local("ComicSans"),
-url("/fonts/comic-sans-oh-no.eot") format("embedded-opentype");
+  font-display: swap;
+  font-family: "Roboto Flex";
+  font-weight: 100 700;
+  src: url("/fonts/RobotoFlex-VariableFont.ttf") format("truetype") tech("variations");
 }
 </style>
-</head>
 ```
 
 ## How it works?
 
-HUGE will look for each font declaration and create a `@fontface` declaration with the passed selectors with all the `src` property functions (url, format, and the dreaded local of which you can opt out) for every files matching the passed basename.
+HUGE will look for each font declaration and create a `@font-face` at-rule with the passed selectors with all the `src` property functions (url, format, tech and the dreaded local of which you can opt out) for every files matching the passed basename.
 
 ## Declaring the project's fonts
 
@@ -114,11 +114,7 @@ fonts:
   local: Comic Sans
 ```
 
-### `preload`
-
-A boolean or a slice of formats. This defines which files shall be preloaded for every font. 
-
-## Preload
+## Preload strategy
 
 The `preload` setting is set at the font level and takes a `boolean` or a `slice` of formats. 
 With a `boolean` we'll simply preload all (`true`) or none (`false`) of the files found for that font. 
@@ -156,7 +152,7 @@ WARNING: Formats are not extensions, we're expecting the exact keyword for the f
 
 ### `huge/fonts/tags`
 
-The "huge/scripts/tags" partial is used to print the tags of some of the declared scripts in the templates. There is no required parameters.
+The "huge/scripts/tags" partial is used to print the tags for this feature, namely the preload `<link>` tags and the `<style>` tag for the @font-face at-rules. There is no required parameters.
 
 #### Example
 
